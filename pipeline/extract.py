@@ -23,7 +23,7 @@ def extract() -> int:
         sys.exit(f"Missing {LANDING}. Download and unzip {SOURCE_URL} into data/landing/")
     RAW.mkdir(parents=True, exist_ok=True)
     total = 0
-    for sheet, df in pd.read_excel(LANDING, sheet_name=None, dtype={"Invoice": str, "StockCode": str}).items():
+    for sheet, df in pd.read_excel(LANDING, sheet_name=None, dtype={"Invoice": str, "StockCode": str, "Description": str}).items():
         df = df.rename(columns=COLUMNS)
         df["source_sheet"] = sheet
         out = RAW / f"{sheet.replace(' ', '_')}.parquet"
