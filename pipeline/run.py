@@ -18,7 +18,8 @@ def run(db_path: str = DB) -> duckdb.DuckDBPyConnection:
             con.execute(f"""COPY (SELECT *, year(invoice_ts) AS year, month(invoice_ts) AS month FROM {t})
                             TO '{CURATED / t}' (FORMAT PARQUET, PARTITION_BY (year, month), OVERWRITE_OR_IGNORE)""")
         else:
-            con.execute(f"COPY {t} TO '{CURATED / t}.parquet' (FORMAT PARQUET)")
+            (CURATED / t).mkdir(exist_ok=True)  # one folder per table, as Athena expects
+            con.execute(f"COPY {t} TO '{CURATED / t / 'part-0.parquet'}' (FORMAT PARQUET)")
         print(f"curated: {t}: {n:,} rows")
     return con
 
